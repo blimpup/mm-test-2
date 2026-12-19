@@ -1,7 +1,17 @@
-# A plan and an apply join the run of the steps before them.  The default,
-# setup, permits the tree builder, the config builder and the indexer only.
-batch_runs:
-  merge_steps: all
-
 engine:
   name: tofu
+
+dirs:
+  tf2:
+    when_modified:
+      autoapply: true
+
+stacks:
+  names:
+    stack1:
+      tag_query: 'dir:tf1'
+    stack2:
+      tag_query: 'dir:tf2'
+      rules:
+        plan_after:
+          - stack1
